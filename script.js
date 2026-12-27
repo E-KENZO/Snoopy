@@ -205,7 +205,7 @@ function initBanner() {
   }
 
   const bannerImages = [
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2527',
+    'https://i.ibb.co/SL2H6by/IMG-20261227-205236-965.jpg',
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2529',
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2530'
   ];
