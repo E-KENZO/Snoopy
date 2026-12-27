@@ -206,8 +206,8 @@ function initBanner() {
 
   const bannerImages = [
     'https://i.ibb.co/SL2H6by/IMG-20261227-205236-965.jpg',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2529',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2530'
+    'https://i.ibb.co/Q3c0KM3G/IMG-20261227-205237-257.jpg',
+    'https://i.ibb.co/LzgDRwmS/IMG-20261227-205237-210.jpg'
   ];
 
   const dots = Array.from(document.querySelectorAll('.dot'));
