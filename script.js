@@ -126,47 +126,10 @@ function startPaymentCountdown() {
   };
   tick(); paymentTimer = setInterval(tick, 1000);
 }
-let orderCheckTimer = null;
-
 function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
   clearInterval(paymentTimer);
-  clearInterval(orderCheckTimer);
 }
-
-function checkOrderStatus(orderId) {
-  clearInterval(orderCheckTimer);
-
-  const check = async () => {
-    try {
-      const response = await fetch(
-        'https://jn-telegram-api.azhary01966.workers.dev/status?id=' +
-        encodeURIComponent(orderId),
-        { cache: 'no-store' }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) return;
-
-      if (result.status === 'approved') {
-        closePaymentModal();
-        alert('✅ ការបញ្ជាទិញរបស់អ្នកត្រូវបានអនុម័តជោគជ័យ!');
-      }
-
-      if (result.status === 'cancelled') {
-        closePaymentModal();
-        alert('❌ ការបញ្ជាទិញនេះត្រូវបានបោះបង់។ សូមទាក់ទង Admin។');
-      }
-    } catch (error) {
-      console.error('Order status check error:', error);
-    }
-  };
-
-  check();
-  orderCheckTimer = setInterval(check, 3000);
-}
-
 
 
 async function beginPayment() {
@@ -187,7 +150,7 @@ async function beginPayment() {
 
   if (qrImage) {
     qrImage.src =
-      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2474';
+      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2526';
 
     qrImage.onerror = () => {
       alert('មិនអាចទាញរូប KHQR បានទេ។');
@@ -195,41 +158,42 @@ async function beginPayment() {
   }
 
   try {
-    const response = await fetch(
-      'https://jn-telegram-api.azhary01966.workers.dev/',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          username: verifiedRobloxUser.username,
-          userId: String(verifiedRobloxUser.id),
-          displayName: verifiedRobloxUser.displayName || '',
-          packageName: selectedRobuxPackage.name,
-          price: '$' + selectedRobuxPackage.price.toFixed(2)
-        })
-      }
-    );
+    
+const response = await fetch(
+  'https://ketyastore.azhary01966.workers.dev/',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      username: verifiedRobloxUser.username,
+      userId: String(verifiedRobloxUser.id),
+      displayName: verifiedRobloxUser.displayName || '',
+      packageName: selectedRobuxPackage.name,
+      price: '$' + selectedRobuxPackage.price.toFixed(2)
+    })
+  }
+);
+
 
     const result = await response.json();
 
-    if (!response.ok || !result.success || !result.orderId) {
+    if (!response.ok || !result.success) {
       throw new Error(result.message || 'Telegram notification failed');
-    }
-
-    if (modal) {
-      modal.classList.add('active');
-      startPaymentCountdown();
-      checkOrderStatus(result.orderId);
     }
 
   } catch (error) {
     console.error('Telegram notification error:', error);
     alert('មិនអាចផ្ញើការជូនដំណឹងទៅ Telegram បានទេ។ សូមសាកល្បងម្ដងទៀត។');
+    return;
+  }
+
+  if (modal) {
+    modal.classList.add('active');
+    startPaymentCountdown();
   }
 }
-
 
 function initBanner() {
   const banner = document.getElementById('banner');
@@ -241,9 +205,9 @@ function initBanner() {
   }
 
   const bannerImages = [
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2464',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2466'
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2527',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2529',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2530'
   ];
 
   const dots = Array.from(document.querySelectorAll('.dot'));
