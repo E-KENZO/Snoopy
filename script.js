@@ -150,7 +150,7 @@ async function beginPayment() {
 
   if (qrImage) {
     qrImage.src =
-      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2526';
+      'https://i.ibb.co/DPYvssnp/IMG-20261228-182303-857.jpg';
 
     qrImage.onerror = () => {
       alert('មិនអាចទាញរូប KHQR បានទេ។');
