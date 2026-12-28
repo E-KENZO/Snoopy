@@ -160,7 +160,7 @@ async function beginPayment() {
   try {
     
 const response = await fetch(
-  'https://ketyastore.azhary01966.workers.dev/',
+  'https://snoopy.azhary01966.workers.dev/',
   {
     method: 'POST',
     headers: {
