@@ -8,11 +8,46 @@
     box-sizing:border-box;
 }
 
-body{
-    background: linear-gradient(135deg,#B8FFFF,#4DEEFF,#00C8FF,#0066FF);
-    font-family:Arial,sans-serif;
-    color:#fff;
+
+body {
+    background: linear-gradient(
+        135deg,
+        #ff0000,
+        #ff9900,
+        #ffff00,
+        #33ff66,
+        #00ccff,
+        #3366ff,
+        #9933ff,
+        #ff3399
+    );
+    background-size: 400% 400%;
+    animation: rainbowWater 12s ease infinite;
+
+    font-family: Arial, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    margin: 0;
 }
+
+@keyframes rainbowWater {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 100% 30%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 0% 70%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
 
 a{
     text-decoration:none;
