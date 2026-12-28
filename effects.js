@@ -18,7 +18,7 @@ function createSnowflake() {
 
     const snow = document.createElement("div");
 
-    snow.innerHTML = "❄";
+    snow.innerHTML = "🫧";
 
     snow.style.position = "absolute";
     snow.style.left = Math.random() * window.innerWidth + "px";
